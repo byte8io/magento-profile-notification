@@ -117,4 +117,43 @@
             <column name="started_at"/>
         </index>
     </table>
+
+    <table name="byte8_profile_notification_email_log" resource="default" engine="innodb"
+           comment="Profile Notification Email Log (one row per distinct error)">
+        <column xsi:type="int" name="log_id" padding="10" unsigned="true" nullable="false"
+                identity="true" comment="Log ID"/>
+        <column xsi:type="varchar" name="fingerprint" nullable="false" length="64"
+                comment="Hash of profile, severity, entity and normalised title"/>
+        <column xsi:type="int" name="profile_id" padding="10" unsigned="true" nullable="true"
+                comment="Profile ID"/>
+        <column xsi:type="varchar" name="severity" nullable="false" length="16" default="error"
+                comment="Severity"/>
+        <column xsi:type="varchar" name="entity_id" nullable="true" length="255"
+                comment="Related entity ID"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255"
+                comment="Latest title seen"/>
+        <column xsi:type="int" name="occurrences" padding="10" unsigned="true" nullable="false" default="0"
+                comment="Notifications seen with this fingerprint"/>
+        <column xsi:type="smallint" name="send_count" padding="5" unsigned="true" nullable="false" default="0"
+                comment="Emails sent for this error since it (re)appeared"/>
+        <column xsi:type="boolean" name="is_muted" nullable="false" default="false"
+                comment="Never email this error"/>
+        <column xsi:type="timestamp" name="first_seen_at" nullable="true" comment="First Seen At"/>
+        <column xsi:type="timestamp" name="last_seen_at" nullable="true" comment="Last Seen At"/>
+        <column xsi:type="timestamp" name="first_sent_at" nullable="true" comment="First Emailed At"/>
+        <column xsi:type="timestamp" name="last_sent_at" nullable="true" comment="Last Emailed At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="UNQ_EMAIL_LOG_FINGERPRINT">
+            <column name="fingerprint"/>
+        </constraint>
+        <index referenceId="IDX_EMAIL_LOG_PROFILE_ID" indexType="btree">
+            <column name="profile_id"/>
+        </index>
+        <index referenceId="IDX_EMAIL_LOG_LAST_SEEN_AT" indexType="btree">
+            <column name="last_seen_at"/>
+        </index>
+    </table>
 </schema>

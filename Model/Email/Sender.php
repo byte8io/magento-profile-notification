@@ -215,10 +215,10 @@ class Sender implements SenderInterface
     /**
      * @inheritdoc
      */
-    public function sendBatchNotification(array $notifications): void
+    public function sendBatchNotification(array $notifications, array $extraTemplateVars = []): bool
     {
         if (!$this->isEmailEnabled() || empty($notifications)) {
-            return;
+            return false;
         }
 
         try {
@@ -228,7 +228,7 @@ class Sender implements SenderInterface
             $recipients = $this->getRecipients();
 
             if (empty($recipients)) {
-                return;
+                return false;
             }
 
             // Group notifications by severity
@@ -261,7 +261,7 @@ class Sender implements SenderInterface
                 'has_details' => !empty($detailItems),
                 'details_truncated' => count($detailItems) >= self::MAX_DETAIL_ITEMS,
                 'timestamp' => date('Y-m-d H:i:s')
-            ];
+            ] + $extraTemplateVars;
 
             // Send email
             $this->transportBuilder
@@ -279,10 +279,13 @@ class Sender implements SenderInterface
 
             $this->inlineTranslation->resume();
 
+            return true;
         } catch (\Exception $e) {
             $this->inlineTranslation->resume();
             $this->logger->error('Failed to send batch notification email: ' . $e->getMessage());
         }
+
+        return false;
     }
 
     /**

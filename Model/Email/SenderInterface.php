@@ -50,9 +50,10 @@ interface SenderInterface
      * Send batch notification email
      *
      * @param array $notifications
-     * @return void
+     * @param array $extraTemplateVars Additional template variables (e.g. suppressed_count)
+     * @return bool True when the email was handed to the mail transport
      */
-    public function sendBatchNotification(array $notifications): void;
+    public function sendBatchNotification(array $notifications, array $extraTemplateVars = []): bool;
 
     /**
      * Send the stock physical-drift report.

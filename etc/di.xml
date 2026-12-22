@@ -122,6 +122,7 @@
             <argument name="collections" xsi:type="array">
                 <item name="byte8_profile_notification_listing_data_source" xsi:type="string">Byte8\ProfileNotification\Model\ResourceModel\Grid\Collection</item>
                 <item name="byte8_profile_notification_summary_listing_data_source" xsi:type="string">Byte8\ProfileNotification\Model\ResourceModel\Summary\Grid\Collection</item>
+                <item name="byte8_profile_notification_email_log_listing_data_source" xsi:type="string">Byte8\ProfileNotification\Model\ResourceModel\EmailLog\Grid\Collection</item>
             </argument>
         </arguments>
     </type>
@@ -141,6 +142,15 @@
         <arguments>
             <argument name="mainTable" xsi:type="string">byte8_profile_notification_summary</argument>
             <argument name="resourceModel" xsi:type="string">Byte8\ProfileNotification\Model\ResourceModel\NotificationSummary</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Virtual Email Log Grid Collection -->
+    <virtualType name="Byte8\ProfileNotification\Model\ResourceModel\EmailLog\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">byte8_profile_notification_email_log</argument>
+            <argument name="resourceModel" xsi:type="string">Byte8\ProfileNotification\Model\ResourceModel\EmailLog</argument>
         </arguments>
     </virtualType>
 

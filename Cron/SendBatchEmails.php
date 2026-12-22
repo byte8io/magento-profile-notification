@@ -16,6 +16,7 @@ use Magento\Store\Model\ScopeInterface;
 use Psr\Log\LoggerInterface;
 use Byte8\ProfileNotification\Api\Data\NotificationInterface;
 use Byte8\ProfileNotification\Api\NotificationRepositoryInterface;
+use Byte8\ProfileNotification\Model\Email\RepeatLimiter;
 use Byte8\ProfileNotification\Model\Email\SenderInterface;
 
 /**
@@ -37,7 +38,8 @@ class SendBatchEmails
         private readonly SenderInterface $emailSender,
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly FlagManager $flagManager,
-        private readonly LoggerInterface $logger
+        private readonly LoggerInterface $logger,
+        private readonly RepeatLimiter $repeatLimiter
     ) {
     }
 
@@ -59,10 +61,15 @@ class SendBatchEmails
                 return;
             }
 
-            $shouldSend = true;
+            // Hold back errors that were already emailed often enough (see RepeatLimiter)
+            $limited = $this->repeatLimiter->filter($notifications);
+            $toSend = $limited['send'];
+            $shouldSend = !empty($toSend);
 
-            if ($this->isSuppressDuplicatesEnabled()) {
-                $currentDigest = $this->computeDigest($notifications);
+            // Whole-batch digest check: only needed when the per-error limit is off,
+            // otherwise it would also swallow the planned reminders.
+            if ($shouldSend && !$this->repeatLimiter->isEnabled() && $this->isSuppressDuplicatesEnabled()) {
+                $currentDigest = $this->computeDigest($toSend);
                 $lastDigest = $this->flagManager->getFlagData(self::FLAG_LAST_BATCH_DIGEST);
 
                 if ($currentDigest === $lastDigest) {
@@ -73,8 +80,14 @@ class SendBatchEmails
             }
 
             if ($shouldSend) {
-                $this->emailSender->sendBatchNotification($notifications);
-                $this->flagManager->saveFlag(self::FLAG_LAST_BATCH_SENT_AT, date('Y-m-d H:i:s'));
+                $sent = $this->emailSender->sendBatchNotification(
+                    $toSend,
+                    ['suppressed_count' => $limited['suppressed']]
+                );
+                if ($sent) {
+                    $this->repeatLimiter->markSent($limited['fingerprints']);
+                    $this->flagManager->saveFlag(self::FLAG_LAST_BATCH_SENT_AT, date('Y-m-d H:i:s'));
+                }
             }
 
             // Always mark notifications as emailed to prevent accumulation

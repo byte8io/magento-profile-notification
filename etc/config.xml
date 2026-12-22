@@ -22,6 +22,9 @@
                 <batch_enabled>1</batch_enabled>
                 <batch_interval>60</batch_interval>
                 <suppress_duplicate_emails>1</suppress_duplicate_emails>
+                <max_emails_per_error>3</max_emails_per_error>
+                <repeat_interval_hours>24</repeat_interval_hours>
+                <reset_after_days>7</reset_after_days>
             </email>
             <performance>
                 <batch_size>100</batch_size>

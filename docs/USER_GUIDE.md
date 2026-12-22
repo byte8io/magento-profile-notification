@@ -99,6 +99,18 @@ Periodic emails (configurable) include:
 - Most recent critical issues
 - Link to full notification list
 
+### Repeated Errors (Email Limit)
+An error that keeps failing on every run (for example the same order retried each hour) is not emailed every time:
+- Each error is identified by profile, severity, entity ID and its message (numbers ignored).
+- It is emailed when it first appears, then as a reminder at most every **Reminder Interval (Hours)** (default 24), up to **Max Emails per Error** in total (default 3). `0` = no limit.
+- After that it stays in the Notification Center but is no longer emailed. Summary emails say how many known errors are still occurring.
+- An error that has not occurred for **Treat as New After (Days)** (default 7) is emailed again as new when it returns.
+- A generic message without an entity ID is left out when the same message is already listed for a specific entity in the same batch.
+
+**Notification Email Log** (Profiles menu) lists every error with times seen, times emailed, first/last seen and emailed. Mass actions: *Mute* (never email), *Unmute*, *Reset counter* (email again as new).
+
+Settings: Stores > Configuration > Byte8 > Profile Notifications > Email Notifications.
+
 ### Process Reports
 After each profile run:
 - Total items processed

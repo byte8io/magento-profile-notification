@@ -100,8 +100,32 @@
                 </field>
                 <field id="suppress_duplicate_emails" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Suppress Duplicate Emails</label>
-                    <comment>When enabled, batch emails are only sent when the notification content has changed since the last email. Prevents repeated identical emails.</comment>
+                    <comment>When enabled, batch emails are only sent when the notification content has changed since the last email. Only used when "Max Emails per Error" is 0.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="batch_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="max_emails_per_error" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Max Emails per Error</label>
+                    <comment>How many summary emails may include the same error (same profile, entity and message). The first email plus reminders. 0 = no limit. Every decision is logged under Notification Email Log.</comment>
+                    <validate>validate-digits</validate>
+                    <depends>
+                        <field id="batch_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="repeat_interval_hours" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Reminder Interval (Hours)</label>
+                    <comment>Minimum time before an already emailed error is included again as a reminder.</comment>
+                    <validate>validate-digits</validate>
+                    <depends>
+                        <field id="batch_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="reset_after_days" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Treat as New After (Days)</label>
+                    <comment>An error that has not occurred for this many days is emailed again as new when it comes back. 0 = never reset.</comment>
+                    <validate>validate-digits</validate>
                     <depends>
                         <field id="batch_enabled">1</field>
                     </depends>

@@ -102,6 +102,16 @@
                             </tr>
                             {{/if}}
 
+                            {{depend suppressed_count}}
+                            <tr>
+                                <td valign="top" style="padding:10px 0 0 0;">
+                                    <p style="font-size:11px; color:#666; margin:0;">
+                                        {{trans "%count already reported error(s) are still occurring and are not repeated in this email. See Notification Email Log in the admin." count=$suppressed_count}}
+                                    </p>
+                                </td>
+                            </tr>
+                            {{/depend}}
+
                             <tr>
                                 <td valign="top" style="padding:20px 0 0 0;">
                                     <p style="font-size:12px; line-height:16px; margin:0; padding:10px; background-color:#f5f5f5; border:1px solid #ddd;">

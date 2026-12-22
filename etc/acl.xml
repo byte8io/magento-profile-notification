@@ -16,6 +16,7 @@
                             <resource id="Byte8_ProfileNotification::notification_view" title="View Notifications" translate="title" sortOrder="10"/>
                             <resource id="Byte8_ProfileNotification::notification_delete" title="Delete Notifications" translate="title" sortOrder="20"/>
                             <resource id="Byte8_ProfileNotification::notification_summary" title="View Process Summary" translate="title" sortOrder="30"/>
+                            <resource id="Byte8_ProfileNotification::notification_email_log" title="Notification Email Log" translate="title" sortOrder="40"/>
                         </resource>
                     </resource>
                 </resource>

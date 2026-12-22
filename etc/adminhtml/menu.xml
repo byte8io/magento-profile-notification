@@ -24,5 +24,13 @@
              parent="Byte8_Profile::profile_core"
              action="byte8_notification/summary"
              resource="Byte8_ProfileNotification::notification_summary"/>
+        <add id="Byte8_ProfileNotification::notification_email_log"
+             title="Notification Email Log"
+             translate="title"
+             module="Byte8_ProfileNotification"
+             sortOrder="27"
+             parent="Byte8_Profile::profile_core"
+             action="byte8_notification/emaillog"
+             resource="Byte8_ProfileNotification::notification_email_log"/>
     </menu>
 </config>

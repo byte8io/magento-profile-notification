@@ -57,5 +57,30 @@
             "IDX_SUMMARY_PROFILE_ID": true,
             "IDX_STARTED_AT": true
         }
+    },
+    "byte8_profile_notification_email_log": {
+        "column": {
+            "log_id": true,
+            "fingerprint": true,
+            "profile_id": true,
+            "severity": true,
+            "entity_id": true,
+            "title": true,
+            "occurrences": true,
+            "send_count": true,
+            "is_muted": true,
+            "first_seen_at": true,
+            "last_seen_at": true,
+            "first_sent_at": true,
+            "last_sent_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "UNQ_EMAIL_LOG_FINGERPRINT": true
+        },
+        "index": {
+            "IDX_EMAIL_LOG_PROFILE_ID": true,
+            "IDX_EMAIL_LOG_LAST_SEEN_AT": true
+        }
     }
 }
