@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > `softcommerceltd` organisation; their compare links point there.
 
 ## [Unreleased]
+
+## [3.1.0] - 2026-12-22
 ### Added
 - per-error email limit for batch summaries: an error (profile, severity, entity, message without numbers) is emailed when first seen, then as a reminder at most every 24h, up to 3 times; errors quiet for 7 days count as new again (`max_emails_per_error`, `repeat_interval_hours`, `reset_after_days`)
 - `byte8_profile_notification_email_log` table and **Notification Email Log** admin grid (times seen/emailed, mute, unmute, reset)
